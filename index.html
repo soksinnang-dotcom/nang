@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⭐ SENG SOKSOMNANG · Stream Store</title>
+  <!-- Bootstrap 5 + Material Icons + Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- custom overrides & dark theme ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: linear-gradient(145deg, #0b0e1a 0%, #141a2b 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      color: #eaeef5;
+    }
+    #app {
+      width: 100%;
+      max-width: 1300px;
+    }
+    /* brand / header */
+    .store-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 1.2rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand i {
+      font-size: 2.2rem;
+      color: #f7c948;
+      text-shadow: 0 0 12px rgba(247, 201, 72, 0.4);
+    }
+    .brand h1 {
+      font-weight: 700;
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #f7e05e, #f9b93b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0;
+    }
+    .brand span {
+      font-weight: 300;
+      font-size: 1rem;
+      color: #8892b0;
+      margin-left: 0.4rem;
+      -webkit-text-fill-color: #8892b0;
+      background: none;
+    }
+    .cart-badge {
+      background: #1f2740;
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      border: 1px solid #2f3a5a;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      color: #eaeef5;
+      text-decoration: none;
+    }
+    .cart-badge:hover {
+      background: #2a3457;
+      border-color: #f7c948;
+      color: #fff;
+    }
+    .cart-badge i {
+      color: #f7c948;
+      font-size: 1.2rem;
+    }
+    .cart-count {
+      background: #f7c948;
+      color: #0b0e1a;
+      font-weight: 700;
+      border-radius: 30px;
+      padding: 0.1rem 0.65rem;
+      font-size: 0.9rem;
+      margin-left: 0.2rem;
+    }
+    /* sub bar */
+    .sub-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.2rem;
+    }
+    .tagline {
+      font-size: 1rem;
+      color: #a6b3d6;
+      background: rgba(255,255,255,0.02);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #27304b;
+    }
+    .tagline i {
+      margin-right: 8px;
+      color: #f7c948;
+    }
+    /* cards – bootstrap + material touch */
+    .product-card {
+      background: #141c30;
+      border-radius: 28px;
+      padding: 1.2rem 1.2rem 1.8rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      border: 1px solid #25304b;
+      transition: 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      backdrop-filter: blur(2px);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: #f7c948;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    }
+    .product-icon {
+      font-size: 2.8rem;
+      background: #1f2842;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+      color: #f7c948;
+      border: 1px solid #31406b;
+    }
+    .product-name {
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin-bottom: 0.2rem;
+      color: #f0f4ff;
+    }
+    .product-desc {
+      font-size: 0.9rem;
+      color: #9aabcf;
+      margin-bottom: 0.7rem;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.6rem;
+    }
+    .price {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #f7e05e;
+      letter-spacing: -0.3px;
+    }
+    .price small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #7e8bb3;
+      margin-left: 4px;
+    }
+    .btn-add {
+      background: #f7c948;
+      border: none;
+      color: #0e1428;
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s;
+      cursor: pointer;
+      border: 1px solid transparent;
+      box-shadow: 0 6px 12px rgba(247, 201, 72, 0.15);
+    }
+    .btn-add:hover {
+      background: #fad85e;
+      transform: scale(1.03);
+      box-shadow: 0 8px 18px rgba(247, 201, 72, 0.3);
+    }
+    .btn-add:active {
+      transform: scale(0.96);
+    }
+    /* cart panel (bootstrap card style) */
+    .cart-panel {
+      background: #11182b;
+      border-radius: 30px;
+      padding: 1.8rem 2rem;
+      border: 1px solid #2b3657;
+      margin: 2rem 0 1rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+    }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #25304b;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .cart-header h3 {
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      color: #eaeef5;
+    }
+    .cart-header h3 i {
+      color: #f7c948;
+    }
+    .close-cart {
+      background: none;
+      border: none;
+      color: #8896be;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .close-cart:hover {
+      color: #f7c948;
+      transform: rotate(90deg);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #1f2842;
+    }
+    .cart-item-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .cart-item-info i {
+      color: #f7c948;
+      width: 28px;
+      font-size: 1.2rem;
+    }
+    .cart-item-name {
+      font-weight: 500;
+    }
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cart-item-qty button {
+      background: #1f2846;
+      border: none;
+      color: #eaeef5;
+      width: 28px;
+      height: 28px;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .cart-item-qty button:hover {
+      background: #f7c948;
+      color: #0b0e1a;
+    }
+    .cart-total {
+      margin-top: 1.8rem;
+      text-align: right;
+      font-size: 1.4rem;
+      font-weight: 600;
+      border-top: 1px solid #25304b;
+      padding-top: 1.2rem;
+    }
+    .cart-total span {
+      color: #f7e05e;
+      margin-left: 10px;
+    }
+    .empty-cart {
+      color: #6b7aa3;
+      text-align: center;
+      padding: 1.2rem 0;
+    }
+    .footer-note {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #4a567a;
+      border-top: 1px solid #1e2740;
+      padding-top: 1.8rem;
+    }
+    .footer-note i {
+      color: #f7c948;
+      margin: 0 4px;
+    }
+    /* material icon helper */
+    .material-icons {
+      vertical-align: middle;
+    }
+    .btn-outline-material {
+      background: transparent;
+      border: 1px solid #3a4a6a;
+      color: #c8d2e8;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      transition: 0.2s;
+    }
+    .btn-outline-material:hover {
+      background: #25304b;
+      border-color: #f7c948;
+      color: #fff;
+    }
+    /* bootstrap grid override */
+    .row.gap-2 {
+      --bs-gutter-y: 1.5rem;
+    }
+    @media (max-width: 576px) {
+      .brand h1 { font-size: 1.5rem; }
+      .cart-badge { padding: 0.4rem 0.9rem; }
+    }
+    /* backend badge style */
+    .backend-badge {
+      display: inline-block;
+      background: #1a2340;
+      border-radius: 40px;
+      padding: 0.2rem 1rem;
+      font-size: 0.75rem;
+      border: 1px solid #31406b;
+      color: #9aabcf;
+      letter-spacing: 0.3px;
+    }
+    .backend-badge i {
+      margin-right: 4px;
+      color: #f7c948;
+    }
+    .backend-section {
+      background: #0f1629;
+      border-radius: 28px;
+      padding: 1.5rem 1.8rem;
+      border: 1px solid #25304b;
+      margin: 2.5rem 0 1rem;
+    }
+    .backend-section pre {
+      background: #0b0e1a;
+      padding: 1rem 1.5rem;
+      border-radius: 20px;
+      color: #c8d2e8;
+      border-left: 4px solid #f7c948;
+      margin-bottom: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+    }
+    .backend-section .lang-tag {
+      color: #f7c948;
+      font-weight: 600;
+      margin-right: 12px;
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <!-- header -->
+  <header class="store-header">
+    <div class="brand">
+      <i class="fab fa-telegram-plane"></i>
+      <h1>SengSokSomnang <span>· stream shop</span></h1>
+    </div>
+    <div class="cart-badge" @click="toggleCart">
+      <i class="fas fa-shopping-cart"></i>
+      <span>Cart</span>
+      <span class="cart-count">{{ cartTotalItems }}</span>
+    </div>
+  </header>
+
+  <!-- sub bar / tagline with material icon -->
+  <div class="sub-bar">
+    <div class="tagline">
+      <i class="fas fa-star"></i> Telegram Stars · Discord · Game keys
+    </div>
+    <div style="color:#64729b; font-size:0.9rem;">
+      <i class="material-icons" style="font-size:1.1rem;">local_offer</i> 3 items available
+    </div>
+  </div>
+
+  <!-- product grid using Bootstrap row + cols + material chips -->
+  <div class="row g-4">
+    <div class="col-12 col-sm-6 col-lg-4" v-for="product in products" :key="product.id">
+      <div class="product-card">
+        <div class="product-icon">
+          <i :class="product.icon"></i>
+        </div>
+        <div class="product-name">{{ product.name }}</div>
+        <div class="product-desc">{{ product.desc }}</div>
+        <div class="product-meta">
+          <span class="price">{{ product.price }}<small>★</small></span>
+          <button class="btn-add" @click="addToCart(product)">
+            <i class="fas fa-plus-circle"></i> Add
+          </button>
+        </div>
+        <!-- material ui chip (just for style) -->
+        <div class="mt-2">
+          <span class="badge bg-dark text-warning border border-warning-subtle px-3 py-2 rounded-pill" style="font-weight:400;">
+            <i class="material-icons" style="font-size:0.9rem;">flash_on</i> instant
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- cart panel (toggle) with bootstrap + material style -->
+  <div class="cart-panel" v-if="showCart">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-bag"></i> Your cart</h3>
+      <button class="close-cart" @click="showCart = false"><i class="fas fa-times"></i></button>
+    </div>
+    <div v-if="cart.length === 0" class="empty-cart">
+      <i class="material-icons" style="font-size:2rem; display:block; margin-bottom:6px;">shopping_basket</i>
+      Cart is empty
+    </div>
+    <div v-else>
+      <div class="cart-item" v-for="(item, idx) in cart" :key="idx">
+        <div class="cart-item-info">
+          <i :class="item.icon"></i>
+          <span class="cart-item-name">{{ item.name }}</span>
+        </div>
+        <div class="cart-item-qty">
+          <button @click="decreaseQty(item)">−</button>
+          <span>{{ item.qty }}</span>
+          <button @click="increaseQty(item)">+</button>
+        </div>
+      </div>
+      <div class="cart-total">
+        Total <span>{{ cartTotal }} ★</span>
+      </div>
+      <!-- material style checkout button -->
+      <div class="text-end mt-3">
+        <button class="btn btn-warning btn-lg rounded-pill px-5" style="background:#f7c948; color:#0b0e1a; font-weight:600; border:none;">
+          <i class="material-icons" style="font-size:1.2rem;">payment</i> Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BACKEND SNIPPETS: PHP · Python · Ruby · Java ===== -->
+  <div class="backend-section">
+    <div class="d-flex flex-wrap gap-3 mb-3 align-items-center">
+      <span class="backend-badge"><i class="fas fa-code"></i> backend ready</span>
+      <span class="backend-badge"><i class="fab fa-php"></i> PHP</span>
+      <span class="backend-badge"><i class="fab fa-python"></i> Python</span>
+      <span class="backend-badge"><i class="fas fa-gem"></i> Ruby</span>
+      <span class="backend-badge"><i class="fab fa-java"></i> Java</span>
+    </div>
+    <div class="row g-3">
+      <!-- PHP -->
+      <div class="col-md-6 col-lg-3">
+        <div><span class="lang-tag"><i class="fab fa-php"></i> PHP</span></div>
+        <pre>&lt;?php
+// fetch products (example)
+$products = [
+  ['id'=>1,'name'=>'Telegram Star Pack','price'=>9.99],
+  ['id'=>2,'name'=>'Discord Nitro Boost','price'=>14.50],
+  ['id'=>3,'name'=>'Game Stream Key','price'=>24.99]
+];
+header('Content-Type: application/json');
+echo json_encode($products);
+?&gt;</pre>
+      </div>
+      <!-- Python (Flask) -->
+      <div class="col-md-6 col-lg-3">
+        <div><span class="lang-tag"><i class="fab fa-python"></i> Python (Flask)</span></div>
+        <pre>from flask import Flask, jsonify
+app = Flask(__name__)
+@app.route('/api/products')
+def products():
+    return jsonify([
+      {"id":1,"name":"Telegram Star Pack","price":9.99},
+      {"id":2,"name":"Discord Nitro Boost","price":14.50},
+      {"id":3,"name":"Game Stream Key","price":24.99}
+    ])</pre>
+      </div>
+      <!-- Ruby (Sinatra) -->
+      <div class="col-md-6 col-lg-3">
+        <div><span class="lang-tag"><i class="fas fa-gem"></i> Ruby (Sinatra)</span></div>
+        <pre>require 'sinatra'
+require 'json'
+get '/api/products' do
+  content_type :json
+  [ {id:1, name:'Telegram Star Pack', price:9.99},
+    {id:2, name:'Discord Nitro Boost', price:14.50},
+    {id:3, name:'Game Stream Key', price:24.99} ].to_json
+end</pre>
+      </div>
+      <!-- Java (Spring) -->
+      <div class="col-md-6 col-lg-3">
+        <div><span class="lang-tag"><i class="fab fa-java"></i> Java (Spring)</span></div>
+        <pre>@RestController
+@RequestMapping("/api")
+public class ProductController {
+  @GetMapping("/products")
+  public List&lt;Product&gt; getProducts() {
+    return List.of(
+      new Product(1,"Telegram Star Pack",9.99),
+      new Product(2,"Discord Nitro Boost",14.50),
+      new Product(3,"Game Stream Key",24.99)
+    );
+  }
+}</pre>
+      </div>
+    </div>
+    <div class="mt-2 text-muted small" style="color:#5a6a8a !important;">
+      <i class="material-icons" style="font-size:0.9rem;">info</i> These snippets show how to serve product data from your favorite backend.
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-gamepad"></i> powered by Vue · Bootstrap · Material · streamer <strong>Seng SokSomnang</strong> <i class="fab fa-discord"></i>
+  </div>
+</div>
+
+<!-- Vue 3 (CDN) -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script>
+  const { createApp, ref, computed } = Vue;
+
+  const app = createApp({
+    setup() {
+      // product catalog
+      const products = ref([
+        {
+          id: 1,
+          name: 'Telegram Star Pack',
+          desc: '500 stars · instant delivery',
+          price: 9.99,
+          icon: 'fab fa-telegram'
+        },
+        {
+          id: 2,
+          name: 'Discord Nitro Boost',
+          desc: '1 month · HD streaming & perks',
+          price: 14.50,
+          icon: 'fab fa-discord'
+        },
+        {
+          id: 3,
+          name: 'Game Stream Key',
+          desc: 'Indie bundle · 3 games',
+          price: 24.99,
+          icon: 'fas fa-gamepad'
+        }
+      ]);
+
+      const cart = ref([]);
+      const showCart = ref(false);
+
+      function findCartItem(product) {
+        return cart.value.find(item => item.id === product.id);
+      }
+
+      function addToCart(product) {
+        const existing = findCartItem(product);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.value.push({ ...product, qty: 1 });
+        }
+        showCart.value = true;
+      }
+
+      function increaseQty(item) {
+        const existing = findCartItem(item);
+        if (existing) existing.qty += 1;
+      }
+
+      function decreaseQty(item) {
+        const existing = findCartItem(item);
+        if (!existing) return;
+        if (existing.qty > 1) {
+          existing.qty -= 1;
+        } else {
+          const idx = cart.value.indexOf(existing);
+          if (idx > -1) cart.value.splice(idx, 1);
+        }
+      }
+
+      function toggleCart() {
+        showCart.value = !showCart.value;
+      }
+
+      const cartTotalItems = computed(() => {
+        return cart.value.reduce((sum, item) => sum + item.qty, 0);
+      });
+
+      const cartTotal = computed(() => {
+        return cart.value.reduce((sum, item) => sum + (item.price * item.qty), 0).toFixed(2);
+      });
+
+      return {
+        products,
+        cart,
+        showCart,
+        addToCart,
+        increaseQty,
+        decreaseQty,
+        toggleCart,
+        cartTotalItems,
+        cartTotal
+      };
+    }
+  });
+
+  app.mount('#app');
+</script>
+<!-- Bootstrap JS (optional for toggles etc, but not required for this demo) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
